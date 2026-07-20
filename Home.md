@@ -1,6 +1,6 @@
 # MarcusMedina.Fluent.TypedMath
 
-Fluent, type-safe mathematical operations on numbers. Chain calculations on `int`, `double`, `long` and more — including physical units like `Meters`, `Kilograms` and `Fahrenheit`.
+Fluent, readable mathematical operations on numbers. Chain calculations on `int`, `double`, `long` and every other built-in numeric type, one named step at a time.
 
 ```bash
 dotnet add package MarcusMedina.Fluent.TypedMath
@@ -15,7 +15,7 @@ dotnet add package MarcusMedina.Fluent.TypedMath
 ## Who this is for
 
 - **New to C#?** See how method chaining turns a cramped one-line calculation into a readable, step-by-step sequence — good for building intuition about fluent APIs.
-- **Professional?** Type-safe unit math (`Meters`, `Kilograms`, `Fahrenheit`) that catches unit-mismatch bugs at compile time — useful anywhere a wrong unit conversion would be a costly mistake (engineering calculators, physics sims, scientific tooling).
+- **Professional?** Named, chainable operations (`.Add()`, `.MultipliedWith()`, `.AddPercent()`, `.ChooseIfHigher()` and more) across every built-in numeric type — useful anywhere a dense one-line expression would slow down review or make a calculation harder to follow.
 
 ## Pages
 - [[Getting Started]]
@@ -24,13 +24,10 @@ dotnet add package MarcusMedina.Fluent.TypedMath
 ## Quick Example
 
 ```csharp
-using MarcusMedina.Fluent.TypedMath;
+using MarcusMedinaPro.TypedMath.IntExtension;
 
-int result = 10.Add(5).Multiply(2).Subtract(3);  // 17
-
-var distance = new Meters(100);
-var time     = new Seconds(10);
-var speed    = distance.Divide(time.Value);       // 10 m/s
+int result = 10.Add(5).MultipliedWith(2).Subtract(3);  // 17
+int vatPrice = 100.AddPercent(25);                     // 125
 ```
 
 ## Links
