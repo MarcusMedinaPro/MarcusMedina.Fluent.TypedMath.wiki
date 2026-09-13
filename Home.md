@@ -19,7 +19,8 @@ dotnet add package MarcusMedina.Fluent.TypedMath
 
 ## Pages
 - [[Getting Started]]
-- [[API Reference]]
+- [[API Overview]]
+- [[Advanced Usage]]
 
 ## Quick Example
 

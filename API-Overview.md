@@ -30,7 +30,7 @@ using MarcusMedinaPro.TypedMath.IntExtension;
 | `.IsPositive()` | `bool` |
 | `.IsNegative()` | `bool` |
 
-Cross-type overloads exist for every method above — e.g. `5.Add(2.5)` compiles (the `double` is converted to the target type via `INumber<T>.CreateChecked`), so this library does **not** stop you from mixing numeric types at compile time. It exists to make calculations explicit and readable, not to enforce unit safety.
+Cross-type overloads exist for every method above — e.g. `5.Add(2.5)` compiles because there's an `int Add(this int x, double addend)` overload that casts the argument to the receiver's type (`x + (int)addend`) before doing the arithmetic. So `5.Add(2.5)` silently truncates to `5.Add(2)` = `7` — no rounding, no checked-overflow, no exception. This library does **not** stop you from mixing numeric types at compile time, and cross-type math truncates like a normal C# cast. It exists to make calculations explicit and readable, not to enforce unit or precision safety. See [Advanced Usage](Advanced-Usage) for more on this.
 
 > `Substract`, `SubstractPercent` and `DiferenceFrom` are deprecated misspelt aliases of `Subtract`, `SubtractPercent` and `DifferenceFrom`, kept for backward compatibility. They will be removed in v3.0.0 — use the correctly spelt names.
 
@@ -54,12 +54,12 @@ using MarcusMedinaPro.TypedMath.IntCollections;
 | `.GetFirstHalf()` | First half of the array |
 | `.GetLastHalf()` | Second half of the array |
 | `.GetMiddle()` | Middle quarter of the array |
-| `.GetValuesHigherThan(x)` | Values greater than `x` |
-| `.GetValuesLowerThan(x)` | Values less than `x` |
+| `.GetValuesHigherThan(x)` | Values greater than **or equal to** `x` (new array) |
+| `.GetValuesLowerThan(x)` | Values less than **or equal to** `x` (new array) |
 | `.IncreaseAllValuesWith(add)` | Adds `add` to every element (returns a new array) |
 | `.DecreaseAllValuesWith(dec)` | Subtracts `dec` from every element (returns a new array) |
-| `.RotateLeft()` / `.RotateRight()` | Rotate array elements |
+| `.RotateLeft()` / `.RotateRight()` | Rotate array elements **in place** and return the same array reference |
 | `.SortArrayAsc()` / `.SortArrayDesc()` | Sorted copy of the array |
 | `.SetNewArraySize(size)` | Resized copy of the array |
 
-Most of these are convenience wrappers over LINQ (`array.Average()`, `array.Max()`, `array.OrderBy()`, etc.) — use whichever reads better for your calculation.
+Most of these are convenience wrappers over LINQ (`array.Average()`, `array.Max()`, `array.OrderBy()`, etc.) — use whichever reads better for your calculation. Note that unlike every other method in this table, `RotateLeft()`/`RotateRight()` mutate the input array and hand back the same reference rather than a copy — see [Advanced Usage](Advanced-Usage).
